@@ -1,0 +1,24 @@
+clc;
+clear;
+
+% Given values
+Vs = 3;
+R = 1000;
+Is = 1e-12;
+VT = 0.026;
+
+% Define Shockley diode equation with KVL
+f = @(VD) (Vs-VD)/R ...
+    - Is*(exp(VD/VT)-1);
+
+% Find diode voltage using numerical method
+VD = fzero(f,[0 3]);
+
+% Calculate diode current
+I = (Vs-VD)/R;
+
+% Display results
+fprintf('Diode Operating Point\n');
+fprintf('Diode Voltage VD = %.4f V\n',VD);
+fprintf('Diode Current I = %.6f A\n',I);
+fprintf('Diode Current I = %.4f mA\n',I*1000);
